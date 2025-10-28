@@ -1,5 +1,7 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import api from "../../api/api";
+import "./login.css";
+
 function Login(){
     const navigate = useNavigate()
     //url   localhost:5123/login?mensagem=Token Inválido
@@ -36,15 +38,25 @@ function Login(){
 
 
     return(
-    <>
-    <h1>Login</h1>
-    {mensagem&&<p>{mensagem}</p>}
-    <form onSubmit={handleSubmit}>
-        <input type="text" name="email" id="email" />
-        <input type="password" name="senha" id="senha" />
-        <button type="submit">Entrar</button>
-    </form>
-    </>
+        <body>
+            <h1>Bem Vindo a TopCar</h1>
+            <div className="login-page">
+            <div className="login-card" role="region" aria-labelledby="login-title">
+                <h1 id="login-title">Entrar</h1>
+                {mensagem && <div className="login-message" role="alert">{mensagem}</div>}
+
+                <form onSubmit={handleSubmit} className="login-form" noValidate>
+                    <label htmlFor="email">E-mail</label>
+                    <input type="email" name="email" id="email" required />
+
+                    <label htmlFor="senha">Senha</label>
+                    <input type="password" name="senha" id="senha" required />
+
+                    <button type="submit" className="btn-primary">Entrar</button>
+                </form>
+            </div>
+        </div>
+        </body>
     )
 }
 export default Login;
